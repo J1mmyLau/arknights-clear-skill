@@ -1,0 +1,117 @@
+{
+  "minimum_required": "v6.0.0",
+  "stage_name": "act27side_ex01",
+  "actions": [
+    {
+      "type": "Deploy",
+      "name": "凛御银灰",
+      "location": [
+        9,
+        3
+      ],
+      "direction": "Left"
+    },
+    {
+      "type": "SpeedUp"
+    },
+    {
+      "type": "Deploy",
+      "name": "维什戴尔",
+      "location": [
+        9,
+        2
+      ],
+      "direction": "Left"
+    },
+    {
+      "type": "Deploy",
+      "name": "塞雷娅",
+      "location": [
+        10,
+        3
+      ],
+      "direction": "Left"
+    },
+    {
+      "type": "Deploy",
+      "name": "圣聆初雪",
+      "location": [
+        9,
+        4
+      ],
+      "direction": "Left"
+    },
+    {
+      "type": "Deploy",
+      "name": "纯烬艾雅法拉",
+      "location": [
+        8,
+        3
+      ],
+      "direction": "Right"
+    },
+    {
+      "type": "Deploy",
+      "name": "斩业星熊",
+      "location": [
+        10,
+        4
+      ],
+      "direction": "Left"
+    },
+    {
+      "type": "Deploy",
+      "name": "山",
+      "location": [
+        10,
+        2
+      ],
+      "direction": "Left"
+    },
+    {
+      "type": "SkillDaemon"
+    }
+  ],
+  "doc": {
+    "title": "SL-EX1-右侧三线"
+  },
+  "groups": [],
+  "opers": [
+    {
+      "name": "凛御银灰",
+      "skill": 3,
+      "skill_usage": 1
+    },
+    {
+      "name": "维什戴尔",
+      "skill": 3,
+      "skill_usage": 1
+    },
+    {
+      "name": "塞雷娅",
+      "skill": 2,
+      "skill_usage": 1
+    },
+    {
+      "name": "圣聆初雪",
+      "skill": 2,
+      "skill_usage": 1
+    },
+    {
+      "name": "纯烬艾雅法拉",
+      "skill": 1,
+      "skill_usage": 1
+    },
+    {
+      "name": "斩业星熊",
+      "skill": 1,
+      "skill_usage": 1
+    },
+    {
+      "name": "山",
+      "skill": 2,
+      "skill_usage": 1
+    }
+  ],
+  "difficulty": 3
+}
