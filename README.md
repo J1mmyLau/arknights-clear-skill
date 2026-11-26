@@ -22,6 +22,51 @@ python maa.py
 
 第一条截图命令将窗口图保存到 `cache/ocu.png`，第二条将 MAA 的游戏画面保存到 `screen.png`。两张图使用各自的像素坐标，Retina 或窗口缩放可能使尺寸不同。
 
+## 从作业站抄作业
+
+1. 打开 [MAA 作业站](https://prts.plus/)，用关卡号搜索，例如 `SL-EX-3`。选对应活动版本和难度的作业。先看作者说明，确认练度、技能、模组、助战、活动道具和开局费用都能满足。
+2. 把选中的作业下载为 JSON，放到仓库的 `jobs/`。如果手头只有 `maa://40559` 这样的神秘代码，可以用下面的命令下载。示例是 **SL-EX-3 突袭**的四人作业，使用煌、纯烬艾雅法拉、维什戴尔和塞雷娅，并在作战中使用水汽汽水瓶。
+
+   ```sh
+   mkdir -p jobs
+   copilot_id=40559
+   python - "$copilot_id" <<'PY'
+   import json
+   from pathlib import Path
+   import sys
+   from urllib.request import urlopen
+
+   job_id = sys.argv[1]
+   if not job_id.isascii() or not job_id.isdecimal():
+       raise SystemExit("请填写 maa:// 后面的数字编号")
+   with urlopen(f"https://prts.maa.plus/copilot/get/{job_id}", timeout=20) as response:
+       payload = json.load(response)
+   raw = (payload.get("data") or {}).get("content")
+   if not raw:
+       raise SystemExit("作业站没有返回作业，请核对编号")
+   job = json.loads(raw)
+   if not job.get("stage_name") or not job.get("actions"):
+       raise SystemExit("作业 JSON 缺少关卡或作战动作")
+   path = Path("jobs") / f"{job_id}.json"
+   with path.open("x", encoding="utf-8") as file:
+       json.dump(job, file, ensure_ascii=False, indent=2)
+       file.write("\n")
+   print(f"{path} · {job['stage_name']}")
+   PY
+   ```
+
+   下载后查看 JSON 的 `doc`（作者说明）、`opers`（指定干员和技能）和 `groups`（可替换的干员组）。用 `python -m json.tool jobs/40559.json` 可快速浏览。如果同名文件已存在，命令会保留原文件。
+
+3. 用本仓库的 **PlayCover + MAA** 工作流时，先进对应关卡的第四队「开始行动」页，手动对齐作业阵容，然后在仓库根目录运行。
+
+   ```sh
+   caffeinate -di python maa.py --stage SL-EX-3 --difficulty raid --copilot jobs/40559.json
+   ```
+
+   普通传 `normal`，突袭传 `raid`。脚本读取本地 JSON，沿用当前第四队，执行一场正式作战。可以先试仓库里的 [SL-EX-1 示例](examples/SL-EX-1-raid.json)，完整选关和结算步骤见下方。
+
+如果你直接用带「自动战斗／抄作业」界面的 MAA 客户端，可以在该页面直接填 `maa://40559` 或导入本地 JSON。要保留第四队并手动借助战，就关闭「自动编队」，在游戏的编队页确认阵容后启动。通过本仓库记账时，使用上面的 `maa.py` 命令，它会生成对应的本地作战记录。[MAA 自动战斗官方手册](https://docs.maa.plus/zh-cn/manual/introduction/copilot.html)
+
 ## 选关和作战
 
 1. 用 `python ocu.py snapshot` 看游戏窗口，用 `python ocu.py click X Y` 点击截图中的位置。坐标以原始 PNG 左上角为原点。每次点击后都会取新图。先看新图再继续，尤其是关卡切换、窗口缩放和弹窗。PlayCover 若没响应，可用 `python maa.py --click X Y` 从 MAA 画面取坐标点击。地图拖动用 `python maa.py --swipe X1 Y1 X2 Y2`，坐标按 1280×720 游戏画面。
