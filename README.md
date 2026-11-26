@@ -4,23 +4,11 @@
 
 ## 安装
 
-- macOS 14 或更新版本，已登录的桌面，以及能正常运行的明日方舟国服 PlayCover 窗口。
-- [MAA](https://github.com/MaaAssistantArknights/MaaAssistantArknights) macOS 版。本项目在 MaaCore 6.22.0 上验证了读取画面，默认从 `/Applications/MAA.app` 加载资源。其他安装路径用 `MAA_APP` 指定。
-- 游戏窗口标题应显示 `[localhost:1717]`。在 MAA 中验证 PlayTools 能连接到 `127.0.0.1:1717`。
-- Node.js 18+ 和 [iFurySt 的 Open Computer Use](https://github.com/iFurySt/open-computer-use)。已验证 npm 版 1.1.6 的 CLI。给它屏幕录制和辅助功能权限。若工具不在 PATH 中，通过 `OCU_BIN` 指定可执行文件路径。
-- Python 3.10 或更新版本。
+完整步骤见 [PlayCover、国服明日方舟与 MAA 配置](.agents/skills/arknights-clear/references/setup.md)。配置完成后，在仓库根目录运行 `python ocu.py snapshot` 和 `python maa.py` 验证两条截图链路。OCU 将窗口图保存到 `cache/ocu.png`，MAA 将游戏画面保存到 `screen.png`。两张图使用各自的像素坐标，Retina 或窗口缩放可能使尺寸不同。
 
-```sh
-npm install -g open-computer-use@1.1.6
-open-computer-use doctor
-python3 -m venv .venv
-source .venv/bin/activate
-pip install -r requirements.txt
-python ocu.py snapshot
-python maa.py
-```
+## 在 Codex 使用技能
 
-第一条截图命令将窗口图保存到 `cache/ocu.png`，第二条将 MAA 的游戏画面保存到 `screen.png`。两张图使用各自的像素坐标，Retina 或窗口缩放可能使尺寸不同。
+在仓库根目录启动 Codex，调用 `$arknights-clear`。技能入口在 [SKILL.md](.agents/skills/arknights-clear/SKILL.md)，会按需读取环境配置与运行命令。若希望在其他项目中也能调用，可将整个 `.agents/skills/arknights-clear` 目录复制到 `~/.agents/skills/`，运行脚本仍从本仓库根目录执行。
 
 ## 从作业站抄作业
 

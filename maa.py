@@ -134,7 +134,10 @@ def main():
     parser.add_argument('--stage', help='expected stage code')
     parser.add_argument('--difficulty', choices=('raid','normal'))
     parser.add_argument('--mode', default='MacBGR')
+    parser.add_argument('--port', type=int, default=1717, help='local PlayTools port from the game window title')
     args = parser.parse_args()
+    if not 1 <= args.port <= 65535:
+        parser.error("--port must be between 1 and 65535")
     if args.copilot:
         if not args.stage or not args.difficulty:
             parser.error('specify --stage and --difficulty')
@@ -205,7 +208,7 @@ def main():
     try:
         if not option(assistant, 2, b'MacPlayTools'):
             raise SystemExit('Could not select MacPlayTools')
-        if not connect(assistant, b'', b'127.0.0.1:1717', args.mode.encode()):
+        if not connect(assistant, b'', f'127.0.0.1:{args.port}'.encode(), args.mode.encode()):
             raise SystemExit('Could not connect to PlayTools')
         if args.click or args.click_series:
             values = args.click_series or [*args.click, 1000]

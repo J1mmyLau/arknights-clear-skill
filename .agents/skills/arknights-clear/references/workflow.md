@@ -2,7 +2,7 @@
 
 ## 找到运行目录
 
-需要 macOS 上已经配置好 PlayCover、MAA 和 Open Computer Use。运行仓库是 [arknights-maa-ocu](https://github.com/J1mmyLau/arknights-maa-ocu)，从含 `maa.py`、`ocu.py`、`ledger.py` 的根目录运行。如果技能已复制到其他位置，先定位用户现有的运行目录。首次安装和 `MAA_APP`、`OCU_BIN` 用法见 [仓库 README](https://github.com/J1mmyLau/arknights-maa-ocu/blob/main/README.md)。
+从含 `maa.py`、`ocu.py`、`ledger.py` 的仓库根目录运行。技能安装在别处时，先定位现有的运行目录，或克隆 [arknights-clear-skill](https://github.com/J1mmyLau/arknights-clear-skill)。首次配置、游戏更新或 PlayTools 连不上时，按 [环境配置](setup.md) 核对依赖和连接。
 
 若用户已有原始清关工作区，优先沿用它的 XLSX、`work/maa-control/tracker/session.json` 和 `work/maa-control/check.py`，并用原账本的结算登记命令。公开版的 CSV 与原任务账本各自维护，接手旧存档要从原表和游戏详情确认进度。
 
@@ -21,7 +21,7 @@ caffeinate -di python maa.py --stage SL-EX-1 --difficulty raid \
 ```
 
 - OCU 坐标来自 `cache/ocu.png` 的实际像素。MAA 点击、拖动和部署使用 `screen.png` 的 1280×720 坐标。两张图的缩放和标题栏不同。
-- MAA 从第四队的开始行动页启动，普通传 `normal`，突袭及红色行动按钮的 H 关用 `raid`。开二倍速依靠作业里的 `SpeedUp` 动作。需要核对同一作业以前的第四队时，传 `--formation-reference`。
+- MAA 从第四队的开始行动页启动，普通传 `normal`，突袭及红色行动按钮的 H 关用 `raid`。标题端口不是 1717 时，每次 MAA 调用加 `--port 标题端口`。开二倍速依靠作业里的 `SpeedUp` 动作。需要核对同一作业以前的第四队时，传 `--formation-reference`。
 - 发布版命令共用一把输入锁。作战中读它已经写出的 `screen.png`。直接 MCP 调用和另一份工作目录不共享锁。进度停滞时先核实游戏前台、同步和锁屏。要退出作战时先看退款预览，再核对实际返还。使用其他窗口软件或用户正在操作时先避免同时输入。
 - 因拖放问题接管时，用 `python maa.py --deploy 卡片X 卡片Y 落点X 落点Y 朝向X 朝向Y`。核对费用、部署位和干员脚下格子。
 - 本地旧任务使用第四队「整活」、只做正式作战、开二倍速、跳过卫戍。理智不足时仅手动使用授权期限内的药品，那次任务允许界面显示十天内到期。其他任务的范围和资源权限以当次用户要求为准。

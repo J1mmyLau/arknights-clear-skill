@@ -16,4 +16,4 @@ description: Use for clearing Arknights story or event stages for first-clear Or
 5. MAA 持有输入时查看它写出的最新画面。若需接管，先停 MAA，再核对暂停、漏口和当前界面。在游戏确认失败或退出后看实际返还理智。连续失败时依据最近帧做有原因的调整，或先转打其他首掉。
 6. 只有看到关号匹配的三星或突袭通关结算和首掉源石，才记一颗。普通与突袭分别去重。两星、失败和中断要留状态及证据。用户暂停时停止游戏操作。
 
-需要命令、资料位置或故障处理时，读 [运行参考](references/workflow.md)。
+首次使用、升级游戏或连接失败时，读 [PlayCover、国服明日方舟与 MAA 配置](references/setup.md)。需要作战命令、账本位置或接管方法时，读 [运行参考](references/workflow.md)。
